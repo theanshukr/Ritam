@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+numpy
+shapely
+pyproj
+rasterio
+pytest
+httpx
