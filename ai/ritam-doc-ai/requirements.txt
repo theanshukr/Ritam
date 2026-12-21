@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+torch
+transformers
+accelerate
+bitsandbytes
+qwen-vl-utils
