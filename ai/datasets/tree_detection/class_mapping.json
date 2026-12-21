@@ -1,0 +1,10 @@
+{
+  "taxonomy_version": "ritam-tree-v1",
+  "classes": [
+    {"id": 0, "name": "sapling", "countable": true},
+    {"id": 1, "name": "mature_tree", "countable": true},
+    {"id": 2, "name": "tree_stump", "countable": false},
+    {"id": 3, "name": "fallen_tree", "countable": false},
+    {"id": 4, "name": "dead_tree", "countable": false}
+  ]
+}

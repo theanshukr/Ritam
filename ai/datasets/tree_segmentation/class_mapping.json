@@ -1,0 +1,11 @@
+{
+  "taxonomy_version": "ritam-tree-v1",
+  "mask_format": "COCO polygon / RLE",
+  "classes": [
+    {"id": 0, "name": "sapling"},
+    {"id": 1, "name": "mature_tree"},
+    {"id": 2, "name": "tree_stump"},
+    {"id": 3, "name": "fallen_tree"},
+    {"id": 4, "name": "dead_tree"}
+  ]
+}

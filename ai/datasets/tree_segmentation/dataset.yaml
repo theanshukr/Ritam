@@ -1,0 +1,15 @@
+path: ai/datasets/tree_segmentation
+train: images/train
+val: images/validation
+test: images/test
+annotations:
+  train: annotations/train/instances_train.json
+  val: annotations/validation/instances_val.json
+  test: annotations/test/instances_test.json
+nc: 5
+names:
+  0: sapling
+  1: mature_tree
+  2: tree_stump
+  3: fallen_tree
+  4: dead_tree
