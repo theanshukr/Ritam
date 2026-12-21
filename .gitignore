@@ -67,9 +67,9 @@ scratch/
 *.exe
 
 # Local MVP Storage
-storage/
-backend-java/storage/
-backend-java/target/
+/storage/
+/backend-java/storage/
+/backend-java/target/
 target/
 ai/ritam-vision-service/model_cache/
 ai/ritam-vision-service/.venv/
