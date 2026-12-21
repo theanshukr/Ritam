@@ -65,3 +65,15 @@ scratch/
 # Large Binaries
 *.zip
 *.exe
+
+# Local MVP Storage
+storage/
+backend-java/storage/
+backend-java/target/
+target/
+ai/ritam-vision-service/model_cache/
+ai/ritam-vision-service/.venv/
+
+# Temporary QA / Verification Artifacts
+backend/_*
+frontend/_build_result.txt
