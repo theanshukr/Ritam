@@ -6,6 +6,16 @@ import ProjectsView from './components/ProjectsView';
 import SatelliteMonitoring from './components/SatelliteMonitoring';
 import EvidenceComplianceView from './components/EvidenceComplianceView';
 import AskRitamView from './components/AskRitamView';
+import DocumentIntelligenceView from './components/DocumentIntelligenceView';
+import GeospatialIntelligenceView from './components/GeospatialIntelligenceView';
+import SpatialBaselineView from './components/SpatialBaselineView';
+import EnvironmentalChangeDetectionView from './components/EnvironmentalChangeDetectionView';
+import RiskIntelligenceView from './components/RiskIntelligenceView';
+import FieldEvidenceVaultView from './components/FieldEvidenceVaultView';
+import TreeVerificationView from './components/TreeVerificationView';
+import ComplianceDecisionView from './components/ComplianceDecisionView';
+import ReportingCommunicationView from './components/ReportingCommunicationView';
+import DigitalTwinView from './components/DigitalTwinView';
 import LoginView from './components/LoginView';
 import { apiClient } from './api/client';
 import { PROJECTS as DEFAULT_PROJECTS } from './data/mockData';
@@ -169,6 +179,68 @@ export default function App() {
             projects={projectsList}
             onSelectProject={setSelectedProject}
             onAddProject={handleAddProject}
+            onNavigateTab={setActiveNav}
+          />
+        )}
+
+        {activeNav === 'documents' && (
+          <DocumentIntelligenceView
+            selectedProject={selectedProject}
+          />
+        )}
+
+        {activeNav === 'geospatial' && (
+          <GeospatialIntelligenceView
+            selectedProject={selectedProject}
+          />
+        )}
+
+        {activeNav === 'baseline' && (
+          <SpatialBaselineView
+            selectedProject={selectedProject}
+            onNavigateTab={setActiveNav}
+          />
+        )}
+
+        {activeNav === 'change-detection' && (
+          <EnvironmentalChangeDetectionView
+            selectedProject={selectedProject}
+          />
+        )}
+
+        {activeNav === 'risk-intelligence' && (
+          <RiskIntelligenceView
+            selectedProject={selectedProject}
+          />
+        )}
+
+        {activeNav === 'field-vault' && (
+          <FieldEvidenceVaultView
+            selectedProject={selectedProject}
+          />
+        )}
+
+        {activeNav === 'tree-verification' && (
+          <TreeVerificationView
+            selectedProject={selectedProject}
+          />
+        )}
+
+        {activeNav === 'compliance-decisions' && (
+          <ComplianceDecisionView
+            selectedProject={selectedProject}
+          />
+        )}
+
+        {activeNav === 'reports-comm' && (
+          <ReportingCommunicationView
+            selectedProject={selectedProject}
+          />
+        )}
+
+        {activeNav === 'digital-twin' && (
+          <DigitalTwinView
+            selectedProject={selectedProject}
             onNavigateTab={setActiveNav}
           />
         )}
