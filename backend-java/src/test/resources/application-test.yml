@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ritam_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+ritam:
+  security:
+    jwt-secret: test-only-super-secret-key-with-at-least-256-bits-for-hs256-testing
+    allow-insecure-dev-secret: true
+    access-token-expiration-minutes: 30
+    refresh-token-expiration-days: 7
+  copernicus:
+    client-id: test-client
+    client-secret: test-secret

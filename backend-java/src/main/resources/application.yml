@@ -1,0 +1,77 @@
+spring:
+  application:
+    name: ritam-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ritam_db}
+    username: ${DATABASE_USER:ritam_user}
+    password: ${DATABASE_PASSWORD:ritam_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_SIZE:25MB}
+      max-request-size: ${MAX_UPLOAD_SIZE:25MB}
+
+server:
+  port: ${PORT:8000}
+
+ritam:
+  security:
+    jwt-secret: ${SECRET_KEY:}
+    access-token-expiration-minutes: ${ACCESS_TOKEN_EXPIRE_MINUTES:30}
+    refresh-token-expiration-days: ${REFRESH_TOKEN_EXPIRE_DAYS:7}
+    allow-insecure-dev-secret: ${ALLOW_INSECURE_DEV_SECRET:false}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  storage:
+    provider: ${STORAGE_PROVIDER:local}
+    local:
+      base-path: ${LOCAL_STORAGE_PATH:./storage/ritam}
+    minio:
+      endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+      access-key: ${MINIO_ACCESS_KEY:minioadmin}
+      secret-key: ${MINIO_SECRET_KEY:minioadmin}
+      bucket: ${MINIO_BUCKET:ritam-evidence}
+      secure: ${MINIO_SECURE:false}
+  copernicus:
+    client-id: ${SENTINEL_CLIENT_ID:}
+    client-secret: ${SENTINEL_CLIENT_SECRET:}
+    token-url: ${SENTINEL_TOKEN_URL:https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token}
+    base-url: ${SENTINEL_BASE_URL:https://sh.dataspace.copernicus.eu}
+    timeout-seconds: ${SENTINEL_TIMEOUT_SECONDS:30}
+    max-retries: ${SENTINEL_MAX_RETRIES:3}
+  monitoring:
+    vegetation-loss-threshold: ${NDVI_VEGETATION_LOSS_THRESHOLD:-0.15}
+    vegetation-gain-threshold: ${NDVI_VEGETATION_GAIN_THRESHOLD:0.15}
+    default-max-cloud-cover: ${NDVI_DEFAULT_MAX_CLOUD_COVER:20.0}
+  ai:
+    paddle-ocr-url: ${PADDLE_OCR_URL:http://127.0.0.1:8091}
+    qwen-url: ${QWEN_DOC_AI_URL:http://127.0.0.1:8093}
+    raster-service-url: ${RASTER_SERVICE_URL:http://127.0.0.1:8094}
+    vision-service-url: ${VISION_SERVICE_URL:http://127.0.0.1:8095}
+    ocr-timeout-seconds: ${OCR_TIMEOUT_SECONDS:45}
+    qwen-timeout-seconds: ${QWEN_TIMEOUT_SECONDS:180}
+    raster-timeout-seconds: ${RASTER_TIMEOUT_SECONDS:60}
+    vision-timeout-seconds: ${VISION_TIMEOUT_SECONDS:90}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
